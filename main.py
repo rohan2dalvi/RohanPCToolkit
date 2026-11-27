@@ -103,8 +103,12 @@ class RohanToolkit:
     def __init__(self, root):
         self.root = root
         self.root.title(APP_NAME)
-        self.root.geometry("950x650")
-        self.root.minsize(800, 570)
+        self.root.geometry("1000x750")
+        self.root.minsize(850, 650)
+        try:
+            self.root.state("zoomed")  # start maximized on Windows
+        except tk.TclError:
+            pass
         self.root.configure(bg=BG)
 
         self.logger = Logger(LOG_DIR)
